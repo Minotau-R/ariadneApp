@@ -144,6 +144,10 @@
         FUN <- switch(
             input$weave_type, simple = weavePath, complex = weaveComplex
         )
+        # Set threshold by weave type
+        threshold <- switch(
+            input$weave_type, simple = NULL, complex = input$threshold
+        )
         # Retrieve initial values
         init <- switch(
              input$init_type,
@@ -162,7 +166,7 @@
             init = init,
             prune = input$weave_prune,
             use.names = input$names,
-            threshold = input$threshold,
+            threshold = threshold,
             batch.size = input$batch_size,
             factor = input$factor
         )

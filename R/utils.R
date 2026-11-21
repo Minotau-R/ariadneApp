@@ -1,9 +1,14 @@
 
 .executeAriadne <- function(rObjects, rname, fun, ...) {
+    # Retrieve argument list
+    args <- list(...)
+    # Remove missing arguments
+    to_remove <- vapply(args, is.null, logical(1L), USE.NAMES = FALSE)
+    args <- args[!to_remove]
     
     x <- tryCatch({withCallingHandlers({
         
-        x <- do.call(fun, list(...))
+        x <- do.call(fun, args)
         return(x)
         
         # nocov start
